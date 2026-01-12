@@ -1,0 +1,49 @@
+{
+  "name": "PaymentProof",
+  "type": "object",
+  "properties": {
+    "loan_request_id": {
+      "type": "string",
+      "description": "ID da solicita\u00e7\u00e3o de empr\u00e9stimo"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "deposit",
+        "installment"
+      ],
+      "description": "Tipo do pagamento (cau\u00e7\u00e3o ou parcela)"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Valor do pagamento"
+    },
+    "proof_url": {
+      "type": "string",
+      "description": "URL do comprovante"
+    },
+    "installment_number": {
+      "type": "number",
+      "description": "N\u00famero da parcela (se for parcela)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Status do comprovante"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Notas do administrador"
+    }
+  },
+  "required": [
+    "loan_request_id",
+    "type",
+    "proof_url"
+  ]
+}

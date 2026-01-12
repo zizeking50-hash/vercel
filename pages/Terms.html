@@ -1,0 +1,68 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+
+export default function Terms() {
+    return (
+        <div className="min-h-screen bg-gray-50 py-12 px-4">
+            <div className="max-w-3xl mx-auto">
+                <Link to={createPageUrl('Home')}>
+                    <Button variant="ghost" className="mb-6">
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Voltar
+                    </Button>
+                </Link>
+
+                <div className="bg-white rounded-xl shadow-sm p-8">
+                    <h1 className="text-3xl font-bold text-slate-800 mb-8">Termos de Uso</h1>
+                    
+                    <div className="prose prose-gray max-w-none">
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">1. Aceitação dos Termos</h2>
+                        <p className="text-gray-600 mb-4">
+                            Ao utilizar os serviços da CredPix, você concorda com estes termos de uso. 
+                            Caso não concorde, não utilize nossos serviços.
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">2. Descrição dos Serviços</h2>
+                        <p className="text-gray-600 mb-4">
+                            A CredPix atua como correspondente bancário, intermediando operações de crédito 
+                            entre clientes e instituições financeiras parceiras.
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">3. Caução</h2>
+                        <p className="text-gray-600 mb-4">
+                            Para viabilizar operações de crédito, é solicitada uma caução de 25% do valor 
+                            do empréstimo. Este valor é utilizado como garantia da operação.
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">4. Responsabilidades do Usuário</h2>
+                        <p className="text-gray-600 mb-4">
+                            O usuário se compromete a fornecer informações verdadeiras e manter seus dados 
+                            atualizados. Qualquer informação falsa pode resultar no cancelamento da operação.
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">5. Privacidade</h2>
+                        <p className="text-gray-600 mb-4">
+                            Seus dados pessoais são tratados com sigilo e segurança, conforme a Lei Geral 
+                            de Proteção de Dados (LGPD).
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">6. Alterações</h2>
+                        <p className="text-gray-600 mb-4">
+                            A CredPix reserva-se o direito de modificar estes termos a qualquer momento, 
+                            sendo as alterações comunicadas através do site.
+                        </p>
+
+                        <h2 className="text-xl font-semibold text-slate-800 mt-6 mb-3">7. Contato</h2>
+                        <p className="text-gray-600 mb-4">
+                            Para dúvidas ou esclarecimentos, entre em contato através dos canais 
+                            disponibilizados em nosso site.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

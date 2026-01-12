@@ -1,0 +1,98 @@
+{
+  "name": "Installment",
+  "type": "object",
+  "properties": {
+    "loan_request_id": {
+      "type": "string",
+      "description": "ID da solicita\u00e7\u00e3o de empr\u00e9stimo"
+    },
+    "installment_number": {
+      "type": "number",
+      "description": "N\u00famero da parcela"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Valor da parcela"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de vencimento"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "overdue",
+        "cancelled"
+      ],
+      "default": "pending",
+      "description": "Status da parcela"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do pagamento"
+    },
+    "paid_amount": {
+      "type": "number",
+      "description": "Valor pago"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "boleto",
+        "card",
+        "transfer"
+      ],
+      "description": "M\u00e9todo de pagamento"
+    },
+    "payment_proof_url": {
+      "type": "string",
+      "description": "URL do comprovante de pagamento"
+    },
+    "boleto_url": {
+      "type": "string",
+      "description": "URL do boleto gerado"
+    },
+    "payment_link": {
+      "type": "string",
+      "description": "Link de pagamento"
+    },
+    "late_fee": {
+      "type": "number",
+      "description": "Multa por atraso"
+    },
+    "interest": {
+      "type": "number",
+      "description": "Juros por atraso"
+    },
+    "reminder_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se o lembrete foi enviado"
+    },
+    "reminder_sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data do envio do lembrete"
+    },
+    "overdue_notification_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se a notifica\u00e7\u00e3o de atraso foi enviada"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Notas do administrador"
+    }
+  },
+  "required": [
+    "loan_request_id",
+    "installment_number",
+    "amount",
+    "due_date"
+  ]
+}

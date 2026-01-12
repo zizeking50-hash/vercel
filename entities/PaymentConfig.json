@@ -1,0 +1,46 @@
+{
+  "name": "PaymentConfig",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome identificador da configura\u00e7\u00e3o"
+    },
+    "pix_key": {
+      "type": "string",
+      "description": "Chave PIX para recebimento"
+    },
+    "pix_key_type": {
+      "type": "string",
+      "enum": [
+        "cpf",
+        "cnpj",
+        "email",
+        "phone",
+        "random"
+      ],
+      "description": "Tipo da chave PIX"
+    },
+    "pix_holder_name": {
+      "type": "string",
+      "description": "Nome do titular da chave PIX"
+    },
+    "payment_link": {
+      "type": "string",
+      "description": "Link de pagamento externo"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se est\u00e1 ativo"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o ou instru\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "name",
+    "pix_key"
+  ]
+}
